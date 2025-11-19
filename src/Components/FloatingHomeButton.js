@@ -16,7 +16,7 @@ const FloatingHomeButton = () => {
             onClick={() => navigate('/main')}
             style={{
                 position: 'fixed',
-                left: 16,
+                right: 16,
                 bottom: 16,
                 width: 56,
                 height: 56,

@@ -14,6 +14,7 @@ import ClosestTombScreen from '../Pages/ClosestTombScreen';
 import UserHistoryScreen from '../Pages/UserHistoryScreen';
 import SearchTombScreen from '../Pages/SearchTombScreen';
 import PlanARoute from '../Pages/PlanARoute';
+import PremiumScreen from '../Pages/PremiumScreen';
 import Register from '../Pages/Auth/Register';
 import { getAccessToken } from '../Utils/GeneralFunctions';
 
@@ -149,6 +150,16 @@ const RoutesComp = () => (
                     element={
                         <PrivateRoute>
                             <PlanARoute />
+                        </PrivateRoute>
+                    }
+                />
+            </Route>
+            <Route path="PremiumScreen" element={<Layout />}>
+                <Route
+                    index
+                    element={
+                        <PrivateRoute>
+                            <PremiumScreen />
                         </PrivateRoute>
                     }
                 />

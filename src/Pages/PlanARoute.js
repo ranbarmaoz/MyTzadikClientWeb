@@ -64,6 +64,21 @@ const MAX_WAYPOINTS = 8; // keep safe for DirectionsService (adjust as needed)
 const PlanARoute = () => {
 	const settings = useSettings();
 
+	// Add CSS animation for premium banner
+	useEffect(() => {
+		const styleTag = document.createElement('style');
+		styleTag.innerHTML = `
+			@keyframes pulse {
+				0%, 100% { opacity: 0.3; transform: scale(1); }
+				50% { opacity: 0.5; transform: scale(1.05); }
+			}
+		`;
+		document.head.appendChild(styleTag);
+		return () => {
+			document.head.removeChild(styleTag);
+		};
+	}, []);
+
 	// inputs
 	const [useCurrentAsStart, setUseCurrentAsStart] = useState(true);
 	const [startText, setStartText] = useState("");
@@ -329,6 +344,51 @@ const PlanARoute = () => {
 	};
 	const navStopAuto = () => setIsAuto(false);
 
+	// Open Google Maps with navigation
+	const openGoogleMapsNavigation = () => {
+		if (!route) return alert("תכנן מסלול קודם");
+
+		// Get origin
+		let origin = useCurrentAsStart ? userLocation : null;
+		if (!origin && startText) {
+			alert("משתמש בכתובת התחלה שהוזנה");
+		}
+
+		// Get destination from route
+		const lastLeg = route.routes?.[0]?.legs?.[route.routes[0].legs.length - 1];
+		const destination = lastLeg?.end_location;
+
+		if (!destination) return alert("לא ניתן למצוא יעד");
+
+		// Build waypoints string
+		let waypointsStr = "";
+		if (route.routes?.[0]?.legs?.length > 1) {
+			const waypoints = route.routes[0].legs.slice(0, -1).map(leg => {
+				const loc = leg.end_location;
+				return `${loc.lat()},${loc.lng()}`;
+			});
+			if (waypoints.length > 0) {
+				waypointsStr = `&waypoints=${waypoints.join('|')}`;
+			}
+		}
+
+		// Build origin string
+		let originStr = "";
+		if (origin) {
+			originStr = `${origin.lat},${origin.lng}`;
+		} else if (route.routes?.[0]?.legs?.[0]?.start_location) {
+			const start = route.routes[0].legs[0].start_location;
+			originStr = `${start.lat()},${start.lng()}`;
+		}
+
+		// Build Google Maps URL
+		const destStr = `${destination.lat()},${destination.lng()}`;
+		const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originStr}&destination=${destStr}${waypointsStr}&travelmode=driving`;
+
+		// Open in new tab
+		window.open(googleMapsUrl, '_blank');
+	};
+
 	// When routePath or navIndex changes, center map on current nav position
 	useEffect(() => {
 		if (routePath && routePath.length && mapCenter) {
@@ -365,12 +425,97 @@ const PlanARoute = () => {
 						<Input value={startText} onChange={(e) => setStartText(typeof e === "string" ? e : e.target.value)} placeholder={settings?.texts?.ENTER_START_LOCATION || "Start address"} />
 					)}
 					<Input value={endText} onChange={(e) => setEndText(typeof e === "string" ? e : e.target.value)} placeholder={settings?.texts?.ENTER_END_LOCATION || "End address"} />
-					<div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+					<div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
 						<Button onClick={handleBuildRoute}>{settings?.texts?.PLAN_A_ROUTE || "Build Route"}</Button>
+						{route && (
+							<Button onClick={openGoogleMapsNavigation} style={{ background: "#34A853", color: "white" }}>
+								🗺️ פתח ניווט ב-Google Maps
+							</Button>
+						)}
 						<Button onClick={handleClear}>{settings?.texts?.CLEAR || "Clear"}</Button>
 					</div>
 
 					<div style={{ marginTop: 8, fontSize: 14, color: "#555" }}>{settings?.texts?.SELECTED_STOPS || "Selected Stops"}: {selectedTombs.length}</div>
+
+					{/* Premium Feature Teaser Banner */}
+					<div style={{
+						marginTop: 16,
+						padding: '20px',
+						background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+						borderRadius: 16,
+						boxShadow: '0 8px 24px rgba(102, 126, 234, 0.3)',
+						color: 'white',
+						textAlign: 'right',
+						position: 'relative',
+						overflow: 'hidden'
+					}}>
+						{/* Subtle glow effect */}
+						<div style={{
+							position: 'absolute',
+							top: '-50%',
+							right: '-50%',
+							width: '200%',
+							height: '200%',
+							background: 'radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)',
+							animation: 'pulse 3s ease-in-out infinite',
+							pointerEvents: 'none'
+						}} />
+
+						{/* Premium icon */}
+						<div style={{
+							display: 'flex',
+							alignItems: 'center',
+							gap: 8,
+							marginBottom: 12,
+							position: 'relative',
+							zIndex: 1
+						}}>
+							<span style={{ fontSize: '24px' }}>✨</span>
+							<span style={{
+								fontSize: '16px',
+								fontWeight: 700,
+								background: 'linear-gradient(90deg, #FFD700, #FFA500)',
+								WebkitBackgroundClip: 'text',
+								WebkitTextFillColor: 'transparent',
+								backgroundClip: 'text'
+							}}>
+								פיצ'ר פרימיום חדש
+							</span>
+						</div>
+
+						{/* Main text */}
+						<div style={{ position: 'relative', zIndex: 1 }}>
+							<h3 style={{
+								margin: '0 0 12px 0',
+								fontSize: '18px',
+								fontWeight: 700,
+								lineHeight: 1.4
+							}}>
+								כאן ייפתח בקרוב מיון חכם
+							</h3>
+							<p style={{
+								margin: '0 0 12px 0',
+								fontSize: '14px',
+								lineHeight: 1.6,
+								opacity: 0.95
+							}}>
+								מיון חכם של ציונים לפי מה שחשוב לך באמת:
+							</p>
+							<div style={{
+								display: 'flex',
+								flexWrap: 'wrap',
+								gap: 8,
+								fontSize: '13px',
+								opacity: 0.9
+							}}>
+								<span style={{ padding: '4px 10px', background: 'rgba(255,255,255,0.2)', borderRadius: 12 }}>💡 תאורת לילה</span>
+								<span style={{ padding: '4px 10px', background: 'rgba(255,255,255,0.2)', borderRadius: 12 }}>👥 עזרת נשים</span>
+								<span style={{ padding: '4px 10px', background: 'rgba(255,255,255,0.2)', borderRadius: 12 }}>📚 ספרים</span>
+								<span style={{ padding: '4px 10px', background: 'rgba(255,255,255,0.2)', borderRadius: 12 }}>🚻 שירותים ציבוריים</span>
+								<span style={{ padding: '4px 10px', background: 'rgba(255,255,255,0.2)', borderRadius: 12 }}>✨ ועוד...</span>
+							</div>
+						</div>
+					</div>
 
 					{/* Navigation controls (visible when routePath exists) */}
 					{/* {routePath && routePath.length > 0 && (
@@ -431,6 +576,7 @@ const PlanARoute = () => {
 					routePath={routePath}
 					routePosition={routePath && routePath.length ? routePath[navIndex] : null}
 					clearTrigger={clearTrigger}
+					userLocation={userLocation}
 				/>
 			</div>
 		</div>

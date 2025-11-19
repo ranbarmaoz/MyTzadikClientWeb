@@ -24,11 +24,11 @@ const Layout = () => {
             <div style={{ flex: 1, padding: '8px', width: '100vw', boxSizing: 'border-box', overflow: 'auto' }}>
                <Outlet />
             </div>
-            <div style={{ 
-                padding: '8px 16px', 
+            <div style={{
+                padding: '8px 16px',
                 borderTop: `1px solid ${palette.value.border}`,
                 display: 'flex',
-                justifyContent: 'flex-start',
+                justifyContent: 'flex-end',
                 background: palette.value.background
             }}>
                 <button
