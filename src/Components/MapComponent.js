@@ -34,7 +34,7 @@ const MapComponent = (props) => {
     userLocation = null, // NEW: user's current location {lat, lng}
   } = props;
 
-  const GOOGLE_API_KEY = "AIzaSyDxC3kgsQHhyjA9Mbh-ZOYVQVKQlZFxRDw";
+  const GOOGLE_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
   const mapRef = useRef(null);
   const directionsRendererRef = useRef(null);
   const [mapCenter, setMapCenter] = useState(center);
