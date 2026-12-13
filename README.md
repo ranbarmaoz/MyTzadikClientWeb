@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+<div align="center">
+  <img src="public/MyTzadikLogo.jpg" alt="MyTzadik" width="140">
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+  # MyTzadik — Web Client
 
-## Available Scripts
+  **A location-based React web app for finding, planning and visiting sites, with a built-in Tehilim reader and AI assistant.**
 
-In the project directory, you can run:
+  ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+  ![Google Maps](https://img.shields.io/badge/Google%20Maps-API-4285F4?logo=googlemaps&logoColor=white)
+  ![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-Nominatim-7EBC6F?logo=openstreetmap&logoColor=white)
 
-### `npm start`
+  [Project page](https://ranbarmaoz.github.io/mytzadik/) · [Author: Ran Bar Maoz](https://ranbarmaoz.github.io/)
+</div>
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Overview
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+MyTzadik helps users find sites near them, plan a visit and access related content in one place. It is the web client of a team project; this repository contains the React front end, which talks to a separate REST back end.
 
-### `npm test`
+## Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Interactive map** — browse sites on Google Maps.
+- **Closest site** — find the nearest location to the user's current position.
+- **Search** — look up sites by name and place, with OpenStreetMap (Nominatim) geocoding.
+- **Route planning** — build a multi-stop route and open it in Google Maps.
+- **Tehilim reader** — read by chapter or by the letters of a name.
+- **AI chat assistant** — conversational help inside the app.
+- **Accounts and history** — registration, JWT-based login and a personal visit history.
+- **Contact flow** — messages are sent directly by email (EmailJS), redesigned after a user focus group showed that the old `mailto:` flow lost messages.
 
-### `npm run build`
+## Tech stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Area | Technologies |
+| --- | --- |
+| UI | React 19, React Router 7, React Icons, CSS |
+| State | Preact Signals for React |
+| Maps and location | `@react-google-maps/api`, OpenStreetMap Nominatim |
+| Auth | JWT (`jwt-decode`) with protected routes |
+| Integrations | REST back end, EmailJS, OpenAI chat completions |
+| Testing | React Testing Library, Jest |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+  Pages/        Screens: map, search, closest site, route planner, Tehilim, auth, contact
+  Components/   Reusable UI: map, cards, inputs, AI chat dialog
+  Layout/       App and login layouts, header
+  Routes/       Routing and protected routes
+  Utils/        API client, helpers, Tehilim data
+  Hooks/        Settings and theme signals
+  Config/       Texts (Hebrew / English) and menu
+```
 
-### `npm run eject`
+## Getting started
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm install
+cp .env.example .env   # then fill in your own values
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open http://localhost:3000.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Environment variables
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Variable | Purpose |
+| --- | --- |
+| `REACT_APP_API_BASE_URL` | Base URL of the back-end REST API |
+| `REACT_APP_OPENAI_API_KEY` | Key for the AI chat assistant (development only — see note below) |
 
-## Learn More
+> **Security note:** variables prefixed with `REACT_APP_` are bundled into the browser build and are visible to anyone. In production, AI requests should go through the back end rather than calling OpenAI directly from the client.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Command | Description |
+| --- | --- |
+| `npm start` | Run the development server |
+| `npm test` | Run tests in watch mode |
+| `npm run build` | Create a production build in `build/` |
 
-### Code Splitting
+## Credits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Developed as a team project. Web client by **Ran Bar Maoz** ([GitHub](https://github.com/ranbarmaoz) · [LinkedIn](https://www.linkedin.com/in/ran-bar-maoz/)) together with the project team.
