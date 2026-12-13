@@ -9,7 +9,7 @@
   ![Google Maps](https://img.shields.io/badge/Google%20Maps-API-4285F4?logo=googlemaps&logoColor=white)
   ![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-Nominatim-7EBC6F?logo=openstreetmap&logoColor=white)
 
-  [Project page](https://ranbarmaoz.github.io/mytzadik/) · [Author: Ran Bar Maoz](https://ranbarmaoz.github.io/)
+  [Project page](https://ranbarmaoz.github.io/projects/mytzadik.html) · [Author: Ran Bar Maoz](https://ranbarmaoz.github.io/)
 </div>
 
 ## Overview
