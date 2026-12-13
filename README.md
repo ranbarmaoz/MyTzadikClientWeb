@@ -66,6 +66,7 @@ Open http://localhost:3000.
 | Variable | Purpose |
 | --- | --- |
 | `REACT_APP_API_BASE_URL` | Base URL of the back-end REST API |
+| `REACT_APP_GOOGLE_MAPS_API_KEY` | Google Maps JavaScript API key (restrict it to your domains in Google Cloud) |
 | `REACT_APP_OPENAI_API_KEY` | Key for the AI chat assistant (development only — see note below) |
 
 > **Security note:** variables prefixed with `REACT_APP_` are bundled into the browser build and are visible to anyone. In production, AI requests should go through the back end rather than calling OpenAI directly from the client.
