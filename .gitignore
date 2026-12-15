@@ -29,3 +29,6 @@ yarn-error.log*
 # ====== PRIVATE DOCUMENTATION ======
 # Hebrew guides and internal documentation
 מדריכים/
+
+# Local tool settings
+.claude/
